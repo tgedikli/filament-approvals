@@ -11,7 +11,7 @@ use EightyNine\Approvals\Services\ModelScannerService;
 use Filament\Forms;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Form;
+use Filament\Schemas\Schema;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Columns\TextColumn;
@@ -31,7 +31,7 @@ class ApprovalFlowResource extends Resource
 
     protected static ?string $pluralModelLabel = 'Approval flows';
 
-    public static function getNavigationIcon(): ?string
+    public static function getNavigationIcon(): string | \BackedEnum | null
     {
         return  config('approvals.navigation.icon', 'heroicon-o-clipboard-document-check');
     }
@@ -46,7 +46,7 @@ class ApprovalFlowResource extends Resource
         return __('filament-approvals::approvals.navigation.label');
     }
 
-    public static function getNavigationGroup(): ?string
+    public static function getNavigationGroup(): string | \UnitEnum | null
     {
         return __('filament-approvals::approvals.navigation.group');
     }
@@ -60,13 +60,13 @@ class ApprovalFlowResource extends Resource
     {
         return __('filament-approvals::approvals.navigation.plural_label');
     }
-    public static function form(Form $form): Form
+    public static function form(Schema $schema): Schema
     {
         $models = (new ModelScannerService())->getApprovableModels();
 
-        return $form
+        return $schema
             ->columns(12)
-            ->schema([
+            ->components([
                 TextInput::make("name")
                     ->columnSpan(fn($context) => $context === 'create' ? 12 : 6)
                     ->required(),
@@ -98,11 +98,11 @@ class ApprovalFlowResource extends Resource
                 //
             ])
             ->actions([
-                Tables\Actions\EditAction::make(),
+                Filament\Actions\EditAction::make(),
             ])
             ->bulkActions([
-                Tables\Actions\BulkActionGroup::make([
-                    Tables\Actions\DeleteBulkAction::make(),
+                Filament\Actions\BulkActionGroup::make([
+                    Filament\Actions\DeleteBulkAction::make(),
                 ]),
             ]);
     }

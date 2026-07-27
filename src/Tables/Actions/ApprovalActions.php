@@ -3,8 +3,8 @@
 namespace EightyNine\Approvals\Tables\Actions;
 
 use Filament\Support\Enums\ActionSize;
-use Filament\Tables\Actions\Action;
-use Filament\Tables\Actions\ActionGroup;
+use Filament\Actions\Action;
+use Filament\Actions\ActionGroup;
 use Illuminate\Database\Eloquent\Model;
 
 class ApprovalActions
