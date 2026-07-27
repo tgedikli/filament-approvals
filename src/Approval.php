@@ -2,6 +2,4 @@
 
 namespace EightyNine\Approvals;
 
-class Approval
-{
-}
+class Approval {}

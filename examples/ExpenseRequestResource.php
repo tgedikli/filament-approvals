@@ -3,10 +3,9 @@
 namespace App\Filament\Resources;
 
 use App\Models\ExpenseRequest;
+use EightyNine\Approvals\Forms\Components\ApprovalFormBuilder;
 use EightyNine\Approvals\Tables\Columns\ApprovalStatusColumn;
 use EightyNine\Approvals\Tables\Components\ApprovalProgressColumn;
-use EightyNine\Approvals\Forms\Components\ApprovalFormBuilder;
-use EightyNine\Approvals\Traits\HasApprovalFormActions;
 use EightyNine\Approvals\Traits\HasApprovalWidget;
 use Filament\Forms;
 use Filament\Forms\Form;
@@ -16,7 +15,7 @@ use Filament\Tables\Table;
 
 /**
  * Example Resource showing how to use published Filament Approvals components
- * 
+ *
  * This file would be created by the user after publishing the components.
  * It demonstrates best practices for integrating approval workflows.
  */
@@ -25,7 +24,9 @@ class ExpenseRequestResource extends Resource
     use HasApprovalWidget;
 
     protected static ?string $model = ExpenseRequest::class;
+
     protected static ?string $navigationIcon = 'heroicon-o-credit-card';
+
     protected static ?string $navigationGroup = 'Finance';
 
     public static function form(Form $form): Form
@@ -211,7 +212,7 @@ class ViewExpenseRequest extends ViewRecord
             ->action(function () {
                 // Process the expense payment
                 $this->record->update(['status' => 'processing_payment']);
-                
+
                 Notification::make()
                     ->title('Payment Processing')
                     ->body('Expense request has been sent for payment processing.')

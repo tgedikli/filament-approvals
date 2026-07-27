@@ -10,12 +10,10 @@ use Illuminate\Support\Facades\Auth;
 
 class ApproveAction extends Action
 {
-
     public static function getDefaultName(): ?string
     {
         return 'Approve';
     }
-
 
     protected function setUp(): void
     {
@@ -26,18 +24,16 @@ class ApproveAction extends Action
             ->icon('heroicon-m-check')
             ->label(__('filament-approvals::approvals.actions.approve'))
             ->visible(
-                fn (Model $record) =>
-                $record->canBeApprovedBy(Auth::user()) &&
+                fn (Model $record) => $record->canBeApprovedBy(Auth::user()) &&
                     $record->isSubmitted() &&
-                    !$record->isApprovalCompleted() &&
-                    !$record->isDiscarded()
+                    ! $record->isApprovalCompleted() &&
+                    ! $record->isDiscarded()
             )
             ->requiresConfirmation()
             ->modalDescription(__('filament-approvals::approvals.actions.approve_confirmation_text'));
     }
 
-
-    public function action(Closure | string | null $action): static
+    public function action(Closure|string|null $action): static
     {
         if ($action !== 'Approve') {
             throw new \Exception('You\'re unable to override the action for this plugin');
@@ -48,10 +44,8 @@ class ApproveAction extends Action
         return $this;
     }
 
-
     /**
      * Approve data function.
-     *
      */
     private function approveModel(): Closure
     {
@@ -61,6 +55,7 @@ class ApproveAction extends Action
                 ->title('Approved successfully')
                 ->success()
                 ->send();
+
             return true;
         };
     }

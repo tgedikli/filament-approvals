@@ -9,6 +9,4 @@ use RingleSoft\LaravelProcessApproval\Contracts\ApprovableModel as ContractsAppr
 class ApprovableModel extends Model implements ContractsApprovableModel
 {
     use Approvable;
-
-
 }

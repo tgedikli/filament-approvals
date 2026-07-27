@@ -1,5 +1,7 @@
 <?php
 
+use App\Models\Role;
+
 // Configuration for EightyNine/Approvals
 return [
     /*
@@ -12,7 +14,7 @@ return [
     | The default assumes you're using the standard Role model from the package.
     |
     */
-    "role_model" => App\Models\Role::class,
+    'role_model' => Role::class,
 
     /*
     |--------------------------------------------------------------------------
@@ -24,21 +26,21 @@ return [
     | icon and sort order.
     |
     */
-    "navigation" => [
+    'navigation' => [
         // Whether to register navigation items for approval flows
-        "should_register_navigation" => true,
-        
+        'should_register_navigation' => true,
+
         // Icon to use in the navigation (Heroicons)
-        "icon" => "heroicon-o-clipboard-document-check",
-        
+        'icon' => 'heroicon-o-clipboard-document-check',
+
         // Sort order in navigation (lower numbers appear first)
-        "sort" => 1,
-        
+        'sort' => 1,
+
         // Navigation group (optional)
-        "group" => null,
-        
+        'group' => null,
+
         // Navigation label (optional, defaults to resource label)
-        "label" => null,
+        'label' => null,
     ],
 
     /*
@@ -50,18 +52,18 @@ return [
     | Comments can provide valuable context for approval decisions.
     |
     */
-    
+
     // Allow users to add comments when approving items
-    "enable_approval_comments" => false,
-    
+    'enable_approval_comments' => false,
+
     // Allow users to add comments when rejecting items (recommended)
-    "enable_rejection_comments" => true,
-    
+    'enable_rejection_comments' => true,
+
     // Allow users to add comments when discarding items
-    "enable_discard_comments" => true,
-    
+    'enable_discard_comments' => true,
+
     // Require comments for rejections (helps with audit trail)
-    "require_rejection_comments" => false,
+    'require_rejection_comments' => false,
 
     /*
     |--------------------------------------------------------------------------
@@ -71,23 +73,23 @@ return [
     | Customize the appearance and behavior of approval components.
     |
     */
-    "ui" => [
+    'ui' => [
         // Show approval history in tables
-        "show_approval_history" => true,
-        
+        'show_approval_history' => true,
+
         // Show user avatars in approval history
-        "show_user_avatars" => true,
-        
+        'show_user_avatars' => true,
+
         // Date format for approval timestamps
-        "date_format" => "M j, Y g:i A",
-        
+        'date_format' => 'M j, Y g:i A',
+
         // Colors for different approval statuses
-        "status_colors" => [
-            "pending" => "warning",
-            "approved" => "success", 
-            "rejected" => "danger",
-            "discarded" => "gray",
-            "submitted" => "info",
+        'status_colors' => [
+            'pending' => 'warning',
+            'approved' => 'success',
+            'rejected' => 'danger',
+            'discarded' => 'gray',
+            'submitted' => 'info',
         ],
     ],
 
@@ -99,15 +101,15 @@ return [
     | Configure security settings for approval processes.
     |
     */
-    "security" => [
+    'security' => [
         // Prevent users from approving their own submissions
-        "prevent_self_approval" => true,
-        
+        'prevent_self_approval' => true,
+
         // Log all approval actions for audit purposes
-        "audit_approvals" => true,
-        
+        'audit_approvals' => true,
+
         // Additional permissions required for approval actions
-        "required_permissions" => [
+        'required_permissions' => [
             // 'can-approve-high-value-items',
         ],
     ],
@@ -120,19 +122,19 @@ return [
     | Configure notifications for approval process events.
     |
     */
-    "notifications" => [
+    'notifications' => [
         // Enable email notifications for approval events
-        "email_enabled" => false,
-        
+        'email_enabled' => false,
+
         // Enable database notifications
-        "database_enabled" => true,
-        
+        'database_enabled' => true,
+
         // Notification events to send
-        "events" => [
-            "submitted",
-            "approved", 
-            "rejected",
-            "completed",
+        'events' => [
+            'submitted',
+            'approved',
+            'rejected',
+            'completed',
         ],
     ],
 ];

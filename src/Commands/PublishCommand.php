@@ -3,7 +3,6 @@
 namespace EightyNine\Approvals\Commands;
 
 use Illuminate\Console\Command;
-use Illuminate\Support\Facades\File;
 
 class PublishCommand extends Command
 {
@@ -24,6 +23,7 @@ class PublishCommand extends Command
 
         if ($this->option('all')) {
             $this->publishAll();
+
             return self::SUCCESS;
         }
 
@@ -52,7 +52,7 @@ class PublishCommand extends Command
         }
 
         // If no options provided, show interactive menu
-        if (!$this->hasAnyOption()) {
+        if (! $this->hasAnyOption()) {
             $this->showInteractiveMenu();
         }
 
@@ -65,7 +65,7 @@ class PublishCommand extends Command
     protected function publishAll(): void
     {
         $this->info('📦 Publishing all customizable files...');
-        
+
         $this->publishConfig();
         $this->publishViews();
         $this->publishResources();
@@ -130,19 +130,19 @@ class PublishCommand extends Command
 
     protected function hasAnyOption(): bool
     {
-        return $this->option('config') || 
-               $this->option('views') || 
-               $this->option('resources') || 
-               $this->option('components') || 
-               $this->option('translations') || 
-               $this->option('stubs') || 
+        return $this->option('config') ||
+               $this->option('views') ||
+               $this->option('resources') ||
+               $this->option('components') ||
+               $this->option('translations') ||
+               $this->option('stubs') ||
                $this->option('all');
     }
 
     protected function showInteractiveMenu(): void
     {
         $this->info('🎯 What would you like to publish?');
-        
+
         $choices = [
             'config' => 'Configuration file (config/approvals.php)',
             'views' => 'View files for UI customization',

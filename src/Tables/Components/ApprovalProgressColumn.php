@@ -2,8 +2,8 @@
 
 namespace EightyNine\Approvals\Tables\Components;
 
-use Filament\Tables\Columns\Column;
 use Filament\Support\Concerns\HasColor;
+use Filament\Tables\Columns\Column;
 use Illuminate\Database\Eloquent\Model;
 
 class ApprovalProgressColumn extends Column
@@ -21,7 +21,7 @@ class ApprovalProgressColumn extends Column
 
     public function getProgressPercentage(Model $record): int
     {
-        if (!$record->approvalStatus) {
+        if (! $record->approvalStatus) {
             return 0;
         }
 
@@ -33,7 +33,7 @@ class ApprovalProgressColumn extends Column
 
     public function getCurrentStep(Model $record): ?string
     {
-        if (!$record->approvalStatus) {
+        if (! $record->approvalStatus) {
             return null;
         }
 
@@ -46,7 +46,7 @@ class ApprovalProgressColumn extends Column
 
     public function getStepStatus(Model $record): string
     {
-        if (!$record->approvalStatus) {
+        if (! $record->approvalStatus) {
             return 'not-started';
         }
 

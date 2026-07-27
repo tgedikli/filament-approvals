@@ -2,7 +2,4 @@
 
 namespace EightyNine\Approvals\Forms;
 
-class ApprovalActions
-{
-
-}
+class ApprovalActions {}

@@ -26,7 +26,7 @@ class PublishCommandEdgeCasesTest extends TestCase
         $configPath = config_path('approvals.php');
         File::ensureDirectoryExists(dirname($configPath));
         File::put($configPath, '<?php return ["test" => true];');
-        
+
         // Try to publish again - should work without errors
         $this->artisan('approvals:publish', ['--config' => true])
             ->expectsOutput('📄 Config file published')
@@ -51,15 +51,15 @@ class PublishCommandEdgeCasesTest extends TestCase
     public function it_validates_directory_creation()
     {
         $viewsPath = resource_path('views/vendor/filament-approvals');
-        
+
         // Ensure directory doesn't exist
         if (File::exists($viewsPath)) {
             File::deleteDirectory($viewsPath);
         }
-        
+
         $this->artisan('approvals:publish', ['--views' => true])
             ->assertExitCode(0);
-            
+
         $this->assertDirectoryExists($viewsPath);
     }
 
@@ -77,23 +77,23 @@ class PublishCommandEdgeCasesTest extends TestCase
     {
         $this->artisan('approvals:publish', ['--all' => true])
             ->assertExitCode(0);
-        
+
         // Verify config location
         $this->assertFileExists(config_path('approvals.php'));
-        
+
         // Verify views location
         $this->assertDirectoryExists(resource_path('views/vendor/filament-approvals'));
-        
+
         // Verify resources location
         $this->assertFileExists(app_path('Filament/Resources/ApprovalFlowResource.php'));
-        
+
         // Verify components location
         $this->assertDirectoryExists(app_path('Forms/Approvals'));
         $this->assertDirectoryExists(app_path('Tables/Approvals'));
-        
+
         // Verify translations location
         $this->assertDirectoryExists(resource_path('lang/vendor/filament-approvals'));
-        
+
         // Verify stubs location
         $this->assertDirectoryExists(base_path('stubs/filament-approvals'));
     }
@@ -104,17 +104,17 @@ class PublishCommandEdgeCasesTest extends TestCase
         // Create some existing files
         $viewsPath = resource_path('views/vendor/filament-approvals');
         File::ensureDirectoryExists($viewsPath);
-        File::put($viewsPath . '/existing-file.blade.php', 'existing content');
-        
+        File::put($viewsPath.'/existing-file.blade.php', 'existing content');
+
         $this->artisan('approvals:publish', ['--views' => true])
             ->assertExitCode(0);
-        
+
         // Verify existing file is preserved
-        $this->assertFileExists($viewsPath . '/existing-file.blade.php');
-        $this->assertEquals('existing content', File::get($viewsPath . '/existing-file.blade.php'));
-        
+        $this->assertFileExists($viewsPath.'/existing-file.blade.php');
+        $this->assertEquals('existing content', File::get($viewsPath.'/existing-file.blade.php'));
+
         // Verify new files were added
-        $this->assertFileExists($viewsPath . '/tables/columns/approval-status-column.blade.php');
+        $this->assertFileExists($viewsPath.'/tables/columns/approval-status-column.blade.php');
     }
 
     /** @test */
@@ -124,7 +124,7 @@ class PublishCommandEdgeCasesTest extends TestCase
         // when source directories might be empty or missing
         $this->artisan('approvals:publish', ['--stubs' => true])
             ->assertExitCode(0);
-        
+
         $this->assertDirectoryExists(base_path('stubs/filament-approvals'));
     }
 
@@ -134,23 +134,23 @@ class PublishCommandEdgeCasesTest extends TestCase
         $this->artisan('approvals:publish', ['--config' => true])
             ->expectsOutput('📄 Config file published')
             ->assertExitCode(0);
-        
+
         $this->artisan('approvals:publish', ['--views' => true])
             ->expectsOutput('👀 View files published to resources/views/vendor/filament-approvals/')
             ->assertExitCode(0);
-        
+
         $this->artisan('approvals:publish', ['--resources' => true])
             ->expectsOutput('🎯 Filament resources published to app/Filament/Resources/')
             ->assertExitCode(0);
-        
+
         $this->artisan('approvals:publish', ['--components' => true])
             ->expectsOutput('🧩 Form and table components published to app/Forms/Approvals/ and app/Tables/Approvals/')
             ->assertExitCode(0);
-        
+
         $this->artisan('approvals:publish', ['--translations' => true])
             ->expectsOutput('🌐 Translation files published to resources/lang/vendor/filament-approvals/')
             ->assertExitCode(0);
-        
+
         $this->artisan('approvals:publish', ['--stubs' => true])
             ->expectsOutput('📝 Stub files published to stubs/filament-approvals/')
             ->assertExitCode(0);
@@ -165,7 +165,7 @@ class PublishCommandEdgeCasesTest extends TestCase
             '--views' => true,
             '--resources' => true,
         ])->assertExitCode(0);
-        
+
         // Verify all requested components were published
         $this->assertFileExists(config_path('approvals.php'));
         $this->assertDirectoryExists(resource_path('views/vendor/filament-approvals'));
@@ -191,7 +191,7 @@ class PublishCommandEdgeCasesTest extends TestCase
             resource_path('lang/vendor/filament-approvals'),
             base_path('stubs/filament-approvals'),
         ];
-        
+
         foreach ($paths as $path) {
             if (File::isDirectory($path)) {
                 File::deleteDirectory($path);

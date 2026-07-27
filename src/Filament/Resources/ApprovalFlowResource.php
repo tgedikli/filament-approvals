@@ -3,24 +3,19 @@
 namespace EightyNine\Approvals\Filament\Resources;
 
 use EightyNine\Approvals\Filament\Resources\ApprovalFlowResource\Pages;
-use EightyNine\Approvals\Filament\Resources\ApprovalFlowResource\RelationManagers;
-use App\Models\ApprovalFlow;
 use EightyNine\Approvals\Filament\Resources\ApprovalFlowResource\RelationManagers\StepsRelationManager;
-use EightyNine\Approvals\Models\ApprovableModel;
 use EightyNine\Approvals\Services\ModelScannerService;
+use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteBulkAction;
+use Filament\Actions\EditAction;
 use Filament\Forms;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
-use Filament\Schemas\Schema;
 use Filament\Resources\Resource;
-use Filament\Tables;
+use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
 use Illuminate\Support\HtmlString;
-use RecursiveDirectoryIterator;
-use RecursiveIteratorIterator;
 use RingleSoft\LaravelProcessApproval\Models\ProcessApprovalFlow;
 
 class ApprovalFlowResource extends Resource
@@ -31,9 +26,9 @@ class ApprovalFlowResource extends Resource
 
     protected static ?string $pluralModelLabel = 'Approval flows';
 
-    public static function getNavigationIcon(): string | \BackedEnum | null
+    public static function getNavigationIcon(): string|\BackedEnum|null
     {
-        return  config('approvals.navigation.icon', 'heroicon-o-clipboard-document-check');
+        return config('approvals.navigation.icon', 'heroicon-o-clipboard-document-check');
     }
 
     public static function shouldRegisterNavigation(): bool
@@ -46,7 +41,7 @@ class ApprovalFlowResource extends Resource
         return __('filament-approvals::approvals.navigation.label');
     }
 
-    public static function getNavigationGroup(): string | \UnitEnum | null
+    public static function getNavigationGroup(): string|\UnitEnum|null
     {
         return __('filament-approvals::approvals.navigation.group');
     }
@@ -60,30 +55,32 @@ class ApprovalFlowResource extends Resource
     {
         return __('filament-approvals::approvals.navigation.plural_label');
     }
+
     public static function form(Schema $schema): Schema
     {
-        $models = (new ModelScannerService())->getApprovableModels();
+        $models = (new ModelScannerService)->getApprovableModels();
 
         return $schema
             ->columns(12)
             ->components([
-                TextInput::make("name")
-                    ->columnSpan(fn($context) => $context === 'create' ? 12 : 6)
+                TextInput::make('name')
+                    ->columnSpan(fn ($context) => $context === 'create' ? 12 : 6)
                     ->required(),
                 Select::make('approvable_type')
-                    ->columnSpan(fn($context) => $context === 'create' ? 12 : 6)
+                    ->columnSpan(fn ($context) => $context === 'create' ? 12 : 6)
                     ->options(function () use ($models) {
                         // remove 'App\Models\' from the value of models
                         $models = array_map(function ($model) {
                             return str_replace('App\Models\\', '', $model);
                         }, $models);
+
                         return $models;
                     })
                     ->required(),
                 Forms\Components\Placeholder::make('warning')
-                    ->visible(fn() => empty($models))
+                    ->visible(fn () => empty($models))
                     ->columnSpanFull()
-                    ->content(new HtmlString('No models in <b>App\Models</b> extend the <b>ApprovableModel</b>. Please see our documentation.'))
+                    ->content(new HtmlString('No models in <b>App\Models</b> extend the <b>ApprovableModel</b>. Please see our documentation.')),
             ]);
     }
 
@@ -91,18 +88,18 @@ class ApprovalFlowResource extends Resource
     {
         return $table
             ->columns([
-                TextColumn::make("name"),
-                TextColumn::make("approvable_type"),
+                TextColumn::make('name'),
+                TextColumn::make('approvable_type'),
             ])
             ->filters([
                 //
             ])
             ->actions([
-                \Filament\Actions\EditAction::make(),
+                EditAction::make(),
             ])
             ->bulkActions([
-                \Filament\Actions\BulkActionGroup::make([
-                    \Filament\Actions\DeleteBulkAction::make(),
+                BulkActionGroup::make([
+                    DeleteBulkAction::make(),
                 ]),
             ]);
     }
@@ -110,7 +107,7 @@ class ApprovalFlowResource extends Resource
     public static function getRelations(): array
     {
         return [
-            StepsRelationManager::class
+            StepsRelationManager::class,
         ];
     }
 

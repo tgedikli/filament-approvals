@@ -4,19 +4,17 @@ namespace EightyNine\Approvals\Tables\Actions;
 
 use Closure;
 use EightyNine\Approvals\Models\ApprovableModel;
-use Filament\Notifications\Notification;
 use Filament\Actions\Action;
+use Filament\Notifications\Notification;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
 
 class DiscardAction extends Action
 {
-
     public static function getDefaultName(): ?string
     {
         return 'Discard';
     }
-
 
     protected function setUp(): void
     {
@@ -27,16 +25,14 @@ class DiscardAction extends Action
             ->action('Discard')
             ->label(__('filament-approvals::approvals.actions.discard'))
             ->visible(
-                fn (Model $record) =>
-                $record->canBeApprovedBy(Auth::user()) &&
+                fn (Model $record) => $record->canBeApprovedBy(Auth::user()) &&
                     $record->isRejected()
             )
             ->requiresConfirmation()
             ->modalDescription(__('filament-approvals::approvals.actions.discard_confirmation_text'));
     }
 
-
-    public function action(Closure | string | null $action): static
+    public function action(Closure|string|null $action): static
     {
         if ($action !== 'Discard') {
             throw new \Exception('You\'re unable to override the action for this plugin');
@@ -47,10 +43,8 @@ class DiscardAction extends Action
         return $this;
     }
 
-
     /**
      * Discard data function.
-     *
      */
     private function discardModel(): Closure
     {

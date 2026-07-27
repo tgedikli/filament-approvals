@@ -3,19 +3,17 @@
 namespace EightyNine\Approvals\Tables\Actions;
 
 use Closure;
-use Filament\Notifications\Notification;
 use Filament\Actions\Action;
+use Filament\Notifications\Notification;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
 
 class SubmitAction extends Action
 {
-
     public static function getDefaultName(): ?string
     {
         return 'Submit';
     }
-
 
     protected function setUp(): void
     {
@@ -25,14 +23,13 @@ class SubmitAction extends Action
             ->icon('heroicon-m-arrow-right-circle')
             ->action('Submit')
             ->label(__('filament-approvals::approvals.actions.submit'))
-            ->visible(fn (Model $record) => !$record->isSubmitted() &&
+            ->visible(fn (Model $record) => ! $record->isSubmitted() &&
             $record->approvalStatus->creator_id == Auth::id())
             ->requiresConfirmation()
             ->modalDescription(__('filament-approvals::approvals.actions.submit_confirmation_text'));
     }
 
-
-    public function action(Closure | string | null $action): static
+    public function action(Closure|string|null $action): static
     {
         if ($action !== 'Submit') {
             throw new \Exception('You\'re unable to override the action for this plugin');
@@ -43,10 +40,8 @@ class SubmitAction extends Action
         return $this;
     }
 
-
     /**
      * Submit data function.
-     *
      */
     private function submitModel(): Closure
     {
@@ -56,6 +51,7 @@ class SubmitAction extends Action
                 ->title('Submitted successfully')
                 ->success()
                 ->send();
+
             return true;
         };
     }

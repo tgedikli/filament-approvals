@@ -17,7 +17,6 @@ trait Approvable
 
     /**
      * Check if Approval process is completed
-     * @return bool
      */
     public function isApprovalCompleted(): bool
     {
@@ -26,6 +25,7 @@ trait Approvable
                 return false;
             }
         }
+
         return true;
     }
 

@@ -2,7 +2,9 @@
 
 namespace EightyNine\Approvals;
 
-use Filament\Support\Assets\AlpineComponent;
+use EightyNine\Approvals\Commands\ApprovalCommand;
+use EightyNine\Approvals\Commands\PublishCommand;
+use EightyNine\Approvals\Testing\TestsApproval;
 use Filament\Support\Assets\Asset;
 use Filament\Support\Assets\Js;
 use Filament\Support\Facades\FilamentAsset;
@@ -12,9 +14,6 @@ use Livewire\Features\SupportTesting\Testable;
 use Spatie\LaravelPackageTools\Commands\InstallCommand;
 use Spatie\LaravelPackageTools\Package;
 use Spatie\LaravelPackageTools\PackageServiceProvider;
-use EightyNine\Approvals\Commands\ApprovalCommand;
-use EightyNine\Approvals\Commands\PublishCommand;
-use EightyNine\Approvals\Testing\TestsApproval;
 
 class ApprovalServiceProvider extends PackageServiceProvider
 {
@@ -81,10 +80,10 @@ class ApprovalServiceProvider extends PackageServiceProvider
         if (app()->runningInConsole()) {
             // Publish configuration file
             $this->publishes([
-                __DIR__ . '/../config/approvals.php' => config_path('approvals.php'),
+                __DIR__.'/../config/approvals.php' => config_path('approvals.php'),
             ], 'filament-approvals-config');
 
-            foreach (app(Filesystem::class)->files(__DIR__ . '/../stubs/') as $file) {
+            foreach (app(Filesystem::class)->files(__DIR__.'/../stubs/') as $file) {
                 $this->publishes([
                     $file->getRealPath() => base_path("stubs/filament-approvals/{$file->getFilename()}"),
                 ], 'filament-approvals-stubs');
@@ -92,28 +91,28 @@ class ApprovalServiceProvider extends PackageServiceProvider
 
             // Publish Views for customization
             $this->publishes([
-                __DIR__ . '/../resources/views' => resource_path('views/vendor/filament-approvals'),
+                __DIR__.'/../resources/views' => resource_path('views/vendor/filament-approvals'),
             ], 'filament-approvals-views');
 
             // Publish Filament Resources for customization
             $this->publishes([
-                __DIR__ . '/Filament/Resources' => app_path('Filament/Resources'),
+                __DIR__.'/Filament/Resources' => app_path('Filament/Resources'),
             ], 'filament-approvals-resources');
 
             // Publish Forms and Tables for customization
             $this->publishes([
-                __DIR__ . '/Forms' => app_path('Forms/Approvals'),
-                __DIR__ . '/Tables' => app_path('Tables/Approvals'),
+                __DIR__.'/Forms' => app_path('Forms/Approvals'),
+                __DIR__.'/Tables' => app_path('Tables/Approvals'),
             ], 'filament-approvals-components');
 
             // Publish translations for customization
             $this->publishes([
-                __DIR__ . '/../resources/lang' => resource_path('lang/vendor/filament-approvals'),
+                __DIR__.'/../resources/lang' => resource_path('lang/vendor/filament-approvals'),
             ], 'filament-approvals-translations');
         }
 
         // Testing
-        Testable::mixin(new TestsApproval());
+        Testable::mixin(new TestsApproval);
     }
 
     protected function getAssetPackageName(): ?string
@@ -129,7 +128,7 @@ class ApprovalServiceProvider extends PackageServiceProvider
         return [
             // Do not ship a compiled Tailwind v3 theme CSS — it includes Preflight
             // and fights Filament v5 (Tailwind v4) panel styles.
-            Js::make('filament-approvals-scripts', __DIR__ . '/../resources/dist/filament-approvals.js'),
+            Js::make('filament-approvals-scripts', __DIR__.'/../resources/dist/filament-approvals.js'),
         ];
     }
 

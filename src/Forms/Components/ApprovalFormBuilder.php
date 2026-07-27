@@ -3,10 +3,11 @@
 namespace EightyNine\Approvals\Forms\Components;
 
 use Filament\Forms\Components\Component;
-use Filament\Forms\Components\Textarea;
-use Filament\Forms\Components\Select;
-use Filament\Forms\Components\Toggle;
 use Filament\Forms\Components\Section;
+use Filament\Forms\Components\Select;
+use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
 
 class ApprovalFormBuilder extends Component
 {
@@ -30,7 +31,7 @@ class ApprovalFormBuilder extends Component
                         ->searchable()
                         ->preload()
                         ->createOptionForm([
-                            \Filament\Forms\Components\TextInput::make('name')
+                            TextInput::make('name')
                                 ->required()
                                 ->maxLength(255),
                             Textarea::make('description')

@@ -11,13 +11,10 @@ use Illuminate\Support\Facades\Auth;
 
 class RejectAction extends Action
 {
-
-
     public static function getDefaultName(): ?string
     {
         return 'Reject';
     }
-
 
     protected function setUp(): void
     {
@@ -29,19 +26,17 @@ class RejectAction extends Action
             ->icon('heroicon-m-no-symbol')
             ->form($this->getDefaultForm())
             ->visible(
-                fn (Model $record) =>
-                $record->canBeApprovedBy(Auth::user()) &&
+                fn (Model $record) => $record->canBeApprovedBy(Auth::user()) &&
                     $record->isSubmitted() &&
-                    !$record->isApprovalCompleted() &&
-                    !$record->isDiscarded() &&
-                    !$record->isRejected()
+                    ! $record->isApprovalCompleted() &&
+                    ! $record->isDiscarded() &&
+                    ! $record->isRejected()
             )
             ->requiresConfirmation()
             ->modalDescription(__('filament-approvals::approvals.actions.reject_confirmation_text'));
     }
 
-
-    public function action(Closure | string | null $action): static
+    public function action(Closure|string|null $action): static
     {
         if ($action !== 'Reject') {
             throw new \Exception('You\'re unable to override the action for this plugin');
@@ -52,15 +47,13 @@ class RejectAction extends Action
         return $this;
     }
 
-
     /**
      * Discard data function.
-     *
      */
     private function rejectModel(): Closure
     {
         return function (array $data, Model $record): bool {
-            $record->reject($data["comment"], Auth::user());
+            $record->reject($data['comment'], Auth::user());
             Notification::make()
                 ->title('Rejected successfully')
                 ->success()
@@ -70,11 +63,10 @@ class RejectAction extends Action
         };
     }
 
-
     protected function getDefaultForm(): array
     {
         return [
-            Textarea::make("comment"),
+            Textarea::make('comment'),
         ];
     }
 }

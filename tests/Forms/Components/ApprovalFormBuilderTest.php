@@ -14,7 +14,7 @@ class ApprovalFormBuilderTest extends TestCase
     public function it_can_be_instantiated()
     {
         $component = ApprovalFormBuilder::make();
-        
+
         $this->assertInstanceOf(ApprovalFormBuilder::class, $component);
     }
 
@@ -22,7 +22,7 @@ class ApprovalFormBuilderTest extends TestCase
     public function it_has_correct_view()
     {
         $component = ApprovalFormBuilder::make();
-        
+
         $this->assertEquals('filament-approvals::forms.components.approval-form-builder', $component->getView());
     }
 
@@ -31,10 +31,10 @@ class ApprovalFormBuilderTest extends TestCase
     {
         $component = ApprovalFormBuilder::make();
         $children = $component->getChildComponents();
-        
+
         $this->assertIsArray($children);
         $this->assertNotEmpty($children);
-        
+
         // Should contain a Section component
         $this->assertInstanceOf(Section::class, $children[0]);
     }
@@ -44,15 +44,15 @@ class ApprovalFormBuilderTest extends TestCase
     {
         $component = ApprovalFormBuilder::make();
         $children = $component->getChildComponents();
-        
+
         $section = $children[0];
         $schema = $section->getChildComponents();
-        
+
         // Find the approval_flow_id select
         $approvalFlowSelect = collect($schema)->first(function ($component) {
             return $component instanceof Select && $component->getName() === 'approval_flow_id';
         });
-        
+
         $this->assertNotNull($approvalFlowSelect);
         $this->assertInstanceOf(Select::class, $approvalFlowSelect);
     }
@@ -62,22 +62,22 @@ class ApprovalFormBuilderTest extends TestCase
     {
         $component = ApprovalFormBuilder::make();
         $children = $component->getChildComponents();
-        
+
         $section = $children[0];
         $schema = $section->getChildComponents();
-        
+
         // Find the priority select
         $prioritySelect = collect($schema)->first(function ($component) {
             return $component instanceof Select && $component->getName() === 'priority';
         });
-        
+
         $this->assertNotNull($prioritySelect);
         $this->assertInstanceOf(Select::class, $prioritySelect);
-        
+
         // Check priority options
         $options = $prioritySelect->getOptions();
         $expectedOptions = ['low', 'normal', 'high', 'urgent'];
-        
+
         foreach ($expectedOptions as $option) {
             $this->assertArrayHasKey($option, $options);
         }
@@ -88,17 +88,17 @@ class ApprovalFormBuilderTest extends TestCase
     {
         $component = ApprovalFormBuilder::make();
         $children = $component->getChildComponents();
-        
+
         $section = $children[0];
         $schema = $section->getChildComponents();
-        
+
         // Find toggles
         $toggles = collect($schema)->filter(function ($component) {
             return $component instanceof Toggle;
         });
-        
+
         $this->assertGreaterThan(0, $toggles->count());
-        
+
         // Check for specific toggles
         $toggleNames = $toggles->pluck('name')->toArray();
         $this->assertContains('require_comments', $toggleNames);
@@ -110,9 +110,9 @@ class ApprovalFormBuilderTest extends TestCase
     {
         $component = ApprovalFormBuilder::make();
         $children = $component->getChildComponents();
-        
+
         $section = $children[0];
-        
+
         $this->assertTrue($section->isCollapsible());
         $this->assertFalse($section->isCollapsed()); // Should not be collapsed by default
     }
@@ -122,9 +122,9 @@ class ApprovalFormBuilderTest extends TestCase
     {
         $component = ApprovalFormBuilder::make();
         $children = $component->getChildComponents();
-        
+
         $section = $children[0];
-        
+
         $this->assertEquals('Configure the approval workflow for this process', $section->getDescription());
     }
 }

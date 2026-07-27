@@ -8,7 +8,6 @@ use Filament\Panel;
 
 class ApprovalPlugin implements Plugin
 {
-
     protected bool $hasApprovalFlowResource = true;
 
     public function approvalFlowResource(bool $condition = true): static
@@ -33,14 +32,12 @@ class ApprovalPlugin implements Plugin
         if ($this->hasApprovalFlowResource()) {
             $panel
                 ->resources([
-                    ApprovalFlowResource::class
+                    ApprovalFlowResource::class,
                 ]);
         }
     }
 
-    public function boot(Panel $panel): void
-    {
-    }
+    public function boot(Panel $panel): void {}
 
     public static function make(): static
     {

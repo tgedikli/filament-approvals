@@ -18,7 +18,7 @@ class ListApprovalFlows extends ListRecords
                 ->modalWidth('md')
                 ->createAnother(false)
                 ->label(__('filament-approvals::approvals.actions.create_flow'))
-                ->after(fn($record) => redirect(ApprovalFlowResource::getUrl('edit', ['record' => $record])))
+                ->after(fn ($record) => redirect(ApprovalFlowResource::getUrl('edit', ['record' => $record]))),
         ];
     }
 }

@@ -2,7 +2,4 @@
 
 namespace EightyNine\Approvals\Traits;
 
-trait HasApprovalWidget
-{
-
-}
+trait HasApprovalWidget {}

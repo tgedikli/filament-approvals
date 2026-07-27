@@ -2,7 +2,6 @@
 
 namespace EightyNine\Approvals\Traits;
 
-
 use EightyNine\Approvals\Forms\Actions\ApproveAction;
 use EightyNine\Approvals\Forms\Actions\DiscardAction;
 use EightyNine\Approvals\Forms\Actions\RejectAction;
@@ -13,11 +12,10 @@ use Filament\Actions\Action;
 
 trait HasApprovalHeaderActions
 {
-
     protected function getHeaderActions(): array
     {
         return [
-            ...$this->getApprovalHeaderActions()
+            ...$this->getApprovalHeaderActions(),
         ];
     }
 
@@ -29,18 +27,19 @@ trait HasApprovalHeaderActions
             DiscardAction::make(),
             SubmitAction::make(),
             $this->getOnCompletionAction()
-                ->visible(fn (ApprovableModel $record) => $record->isApprovalCompleted())
+                ->visible(fn (ApprovableModel $record) => $record->isApprovalCompleted()),
         ];
     }
 
     /**
      * Get the completion action
-     * 
+     *
      * @return Filament\Actions\Action
-     * @throws Exception 
+     *
+     * @throws Exception
      */
     protected function getOnCompletionAction(): Action
     {
-        throw new Exception("Completion action not defined");
+        throw new Exception('Completion action not defined');
     }
 }

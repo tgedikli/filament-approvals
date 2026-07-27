@@ -2,16 +2,16 @@
 
 namespace EightyNine\Approvals\Tables\Actions;
 
-use Filament\Support\Enums\Size;
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
+use Filament\Support\Enums\Size;
 use Illuminate\Database\Eloquent\Model;
 
 class ApprovalActions
 {
     public static function make(Action|array $action, $alwaysVisibleActions = []): array
     {
-        
+
         $actions = [
             ActionGroup::make([
                 SubmitAction::make(),
@@ -25,15 +25,15 @@ class ApprovalActions
                 ->color('primary')
                 ->button(),
         ];
-        
-        if(is_array($action)) {
-            foreach($action as $a) {
+
+        if (is_array($action)) {
+            foreach ($action as $a) {
                 $actions[] = $a->visible(fn (Model $record) => $record->isApprovalCompleted());
             }
         } else {
             $actions[] = $action->visible(fn (Model $record) => $record->isApprovalCompleted());
         }
-        
+
         return array_merge($actions, $alwaysVisibleActions);
     }
 }
