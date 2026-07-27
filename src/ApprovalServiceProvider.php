@@ -4,7 +4,6 @@ namespace EightyNine\Approvals;
 
 use Filament\Support\Assets\AlpineComponent;
 use Filament\Support\Assets\Asset;
-use Filament\Support\Assets\Css;
 use Filament\Support\Assets\Js;
 use Filament\Support\Facades\FilamentAsset;
 use Filament\Support\Facades\FilamentIcon;
@@ -60,9 +59,7 @@ class ApprovalServiceProvider extends PackageServiceProvider
         }
     }
 
-    public function packageRegistered(): void
-    {
-    }
+    public function packageRegistered(): void {}
 
     public function packageBooted(): void
     {
@@ -130,8 +127,8 @@ class ApprovalServiceProvider extends PackageServiceProvider
     protected function getAssets(): array
     {
         return [
-            // AlpineComponent::make('filament-approvals', __DIR__ . '/../resources/dist/components/filament-approvals.js'),
-            Css::make('filament-approvals-styles', __DIR__ . '/../resources/dist/filament-approvals.css'),
+            // Do not ship a compiled Tailwind v3 theme CSS — it includes Preflight
+            // and fights Filament v5 (Tailwind v4) panel styles.
             Js::make('filament-approvals-scripts', __DIR__ . '/../resources/dist/filament-approvals.js'),
         ];
     }

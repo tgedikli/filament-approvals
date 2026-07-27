@@ -5,7 +5,7 @@ namespace EightyNine\Approvals\Tables\Columns;
 use Closure;
 use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\ViewField;
-use Filament\Tables\Actions\ViewAction;
+use Filament\Actions\ViewAction;
 use Filament\Tables\Columns\Column;
 
 class ApprovalStatusColumn extends Column

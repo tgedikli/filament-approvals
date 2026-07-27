@@ -1,1 +1,1 @@
-@import '../../vendor/filament/filament/resources/css/theme.css';
+/* Package-specific styles only — do not import Filament theme (conflicts with Filament v5 / Tailwind v4). */
