@@ -26,7 +26,7 @@ class StepsRelationManager extends RelationManager
                     ->label("Role")
                     ->helperText("Who should approve in this step?")
                     ->options(fn() => ((string) config('process_approval.roles_model'))::get()
-                        ->map(fn ($model) => [
+                        ->map(fn($model) => [
                             "name" => str($model->name)
                                 ->replace("_", " ")
                                 ->title()
@@ -68,17 +68,17 @@ class StepsRelationManager extends RelationManager
                 //
             ])
             ->headerActions([
-                Filament\Actions\CreateAction::make()
+                \Filament\Actions\CreateAction::make()
                     ->icon('heroicon-s-plus')
                     ->label(__('filament-approvals::approvals.actions.add_step')),
             ])
             ->actions([
-                Filament\Actions\EditAction::make(),
-                Filament\Actions\DeleteAction::make(),
+                \Filament\Actions\EditAction::make(),
+                \Filament\Actions\DeleteAction::make(),
             ])
             ->bulkActions([
-                Filament\Actions\BulkActionGroup::make([
-                    Filament\Actions\DeleteBulkAction::make(),
+                \Filament\Actions\BulkActionGroup::make([
+                    \Filament\Actions\DeleteBulkAction::make(),
                 ]),
             ]);
     }

@@ -72,9 +72,9 @@ class ApprovalFlowResource extends Resource
                     ->required(),
                 Select::make('approvable_type')
                     ->columnSpan(fn($context) => $context === 'create' ? 12 : 6)
-                    ->options(function() use ($models) {
+                    ->options(function () use ($models) {
                         // remove 'App\Models\' from the value of models
-                        $models = array_map(function($model) {
+                        $models = array_map(function ($model) {
                             return str_replace('App\Models\\', '', $model);
                         }, $models);
                         return $models;
@@ -98,11 +98,11 @@ class ApprovalFlowResource extends Resource
                 //
             ])
             ->actions([
-                Filament\Actions\EditAction::make(),
+                \Filament\Actions\EditAction::make(),
             ])
             ->bulkActions([
-                Filament\Actions\BulkActionGroup::make([
-                    Filament\Actions\DeleteBulkAction::make(),
+                \Filament\Actions\BulkActionGroup::make([
+                    \Filament\Actions\DeleteBulkAction::make(),
                 ]),
             ]);
     }
@@ -118,7 +118,7 @@ class ApprovalFlowResource extends Resource
     {
         return [
             'index' => Pages\ListApprovalFlows::route('/'),
-//            'create' => Pages\CreateApprovalFlow::route('/create'),
+            //            'create' => Pages\CreateApprovalFlow::route('/create'),
             'edit' => Pages\EditApprovalFlow::route('/{record}/edit'),
         ];
     }
