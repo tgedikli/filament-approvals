@@ -2,7 +2,7 @@
 
 namespace EightyNine\Approvals\Tables\Actions;
 
-use Filament\Support\Enums\ActionSize;
+use Filament\Support\Enums\Size;
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
 use Illuminate\Database\Eloquent\Model;
@@ -21,7 +21,7 @@ class ApprovalActions
             ])
                 ->label(__('filament-approvals::approvals.actions.approvals'))
                 ->icon('heroicon-m-ellipsis-vertical')
-                ->size(ActionSize::Small)
+                ->size(Size::Small)
                 ->color('primary')
                 ->button(),
         ];
