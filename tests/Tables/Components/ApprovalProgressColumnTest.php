@@ -101,17 +101,17 @@ class ApprovalProgressColumnTest extends TestCase
     }
 
     /** @test */
-    public function it_returns_next_approver_name_when_not_complete()
+    public function it_returns_last_approver_name_when_not_complete()
     {
         $column = ApprovalProgressColumn::make('approval_progress');
 
-        $nextApprover = Mockery::mock();
-        $nextApprover->name = 'John Doe';
+        $lastApproval = Mockery::mock();
+        $lastApproval->approver_name = 'John Doe';
 
         $record = Mockery::mock(ApprovableModel::class);
         $record->shouldReceive('getAttribute')->with('approvalStatus')->andReturn(true);
         $record->shouldReceive('isApprovalCompleted')->andReturn(false);
-        $record->shouldReceive('getAttribute')->with('nextApprover')->andReturn($nextApprover);
+        $record->shouldReceive('getAttribute')->with('lastApproval')->andReturn($lastApproval);
 
         $currentStep = $column->getCurrentStep($record);
 
@@ -119,14 +119,14 @@ class ApprovalProgressColumnTest extends TestCase
     }
 
     /** @test */
-    public function it_returns_unknown_when_no_next_approver()
+    public function it_returns_unknown_when_no_last_approval()
     {
         $column = ApprovalProgressColumn::make('approval_progress');
 
         $record = Mockery::mock(ApprovableModel::class);
         $record->shouldReceive('getAttribute')->with('approvalStatus')->andReturn(true);
         $record->shouldReceive('isApprovalCompleted')->andReturn(false);
-        $record->shouldReceive('getAttribute')->with('nextApprover')->andReturn(null);
+        $record->shouldReceive('getAttribute')->with('lastApproval')->andReturn(null);
 
         $currentStep = $column->getCurrentStep($record);
 

@@ -41,7 +41,7 @@ class ApprovalProgressColumn extends Column
             return 'Completed';
         }
 
-        return $record->nextApprover?->name ?? 'Unknown';
+        return $record->lastApproval?->approver_name ?? 'Unknown';
     }
 
     public function getStepStatus(Model $record): string
