@@ -34,6 +34,6 @@ return [
             'Rejected' => 'Rejected',
             'Discarded' => 'Discarded',
             'Submitted' => 'Submitted',
-        ]
-    ]
+        ],
+    ],
 ];
