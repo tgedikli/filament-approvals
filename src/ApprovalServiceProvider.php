@@ -130,8 +130,8 @@ class ApprovalServiceProvider extends PackageServiceProvider
     protected function getAssets(): array
     {
         return [
-            // AlpineComponent::make('filament-approvals', __DIR__ . '/../resources/dist/components/filament-approvals.js'),
-            Css::make('filament-approvals-styles', __DIR__ . '/../resources/dist/filament-approvals.css'),
+            // Do not ship a compiled Tailwind v3 theme CSS — it includes Preflight
+            // and fights Filament v5 (Tailwind v4) panel styles.
             Js::make('filament-approvals-scripts', __DIR__ . '/../resources/dist/filament-approvals.js'),
         ];
     }
